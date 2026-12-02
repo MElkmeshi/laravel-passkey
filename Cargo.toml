@@ -22,7 +22,7 @@ mysql = ["laravel-rust/database-mysql"]
 
 [dependencies]
 laravel-rust = { version = "0.1.4", default-features = false, features = ["database"] }
-base64 = "0.22"
+base64 = "0.23"
 hex = "0.4"
 hmac = "0.13"
 serde = { version = "1", features = ["derive"] }

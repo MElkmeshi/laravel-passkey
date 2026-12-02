@@ -2179,7 +2179,7 @@ dependencies = [
 name = "laravel-passkey"
 version = "0.1.1"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "hex",
  "hmac 0.13.0",
  "laravel-rust",
