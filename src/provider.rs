@@ -21,6 +21,8 @@ use crate::passkey::Passkey;
 use crate::passkeys::Passkeys;
 use crate::user::PasskeyAuthenticatable;
 
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 /// Registers the package's configuration, the `passkeys` migration, and the passkey routes for
 /// the user model `U`.
 ///
@@ -124,7 +126,7 @@ impl<U: PasskeyAuthenticatable> ServiceProvider for PasskeysServiceProvider<U> {
         app.instance(self.passkeys.clone());
 
         if self.registers_migrations {
-            app.migrations().add(laravel::db::migrations!("database/migrations"));
+            app.migrations().add(migrations());
         }
 
         if self.registers_routes {

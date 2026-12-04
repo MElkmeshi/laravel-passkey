@@ -21,7 +21,7 @@ postgres = ["laravel-rust/database-postgres"]
 mysql = ["laravel-rust/database-mysql"]
 
 [dependencies]
-laravel-rust = { version = "0.1.4", default-features = false, features = ["database"] }
+laravel-rust = { version = ">=0.2, <1", default-features = false, features = ["database"] }
 base64 = "0.22"
 hex = "0.4"
 hmac = "0.13"
@@ -33,7 +33,7 @@ url = "2"
 webauthn-rs-core = "0.6.2"
 
 [dev-dependencies]
-laravel-rust = { version = "0.1.4", default-features = false, features = ["database", "database-sqlite"] }
+laravel-rust = { version = ">=0.2, <1", default-features = false, features = ["database", "database-sqlite"] }
 p256 = { version = "0.13", features = ["ecdsa"] }
 
 [package.metadata.docs.rs]

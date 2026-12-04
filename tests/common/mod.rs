@@ -17,6 +17,8 @@ use serde_cbor_2::Value as Cbor;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
+laravel::db::migrations!(pub(crate) fn test_migrations = "tests/database/migrations");
+
 pub const ORIGIN: &str = "http://localhost";
 
 #[model]
@@ -53,7 +55,7 @@ pub fn configure_with(provider: PasskeysServiceProvider<User>) -> ApplicationBui
         .with_auth(|auth, _| {
             auth.session::<laravel::model::Users<User>>();
         })
-        .with_migrations(laravel::db::migrations!("tests/database/migrations"))
+        .with_migrations(test_migrations())
         .refresh_database()
 }
 
